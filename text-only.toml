@@ -1,0 +1,5 @@
+# Without a tool matcher this rule applies to every tool.
+[[rule]]
+decision = "deny"
+priority = 999
+denyMessage = "本階段僅提供文字回覆。"

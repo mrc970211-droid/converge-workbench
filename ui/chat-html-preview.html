@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<title>HTML 预览</title>
+<script>
+function showPreview(event) {
+  if (event.source !== parent || event.data?.type !== 'converge-html-preview' ||
+      typeof event.data.html !== 'string') return;
+  removeEventListener('message', showPreview);
+  document.open();
+  document.write(event.data.html);
+  document.close();
+}
+addEventListener('message', showPreview);
+</script>
+</html>

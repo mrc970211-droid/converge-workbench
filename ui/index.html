@@ -1,0 +1,306 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta id="theme-color-meta" name="theme-color" content="#0c111d"><title>剧本工作室 · 群组工作台</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="256x256" href="/app-icon.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/avatar-states.css"><link rel="stylesheet" href="/style.css"><script type="module" src="/ui.js"></script></head>
+<body><main>
+<div id="interface-zoom" role="group" aria-label="整体缩放">
+  <button type="button" id="zoom-out" title="缩小 (Ctrl + −)" aria-label="缩小界面">−</button>
+  <select id="zoom-percent" aria-label="整体缩放百分比" title="整体缩放百分比"></select>
+  <button type="button" id="zoom-in" title="放大 (Ctrl + +)" aria-label="放大界面">＋</button>
+  <button type="button" id="zoom-reset" title="恢复 100% (Ctrl + 0)" aria-label="恢复默认缩放">↺</button>
+</div>
+<div id="edge-window-drag" aria-hidden="true"></div>
+<div id="window-controls" role="group" aria-label="窗口控制" hidden>
+  <button type="button" id="window-minimize" title="最小化" aria-label="最小化">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg>
+  </button>
+  <button type="button" id="window-maximize" title="最大化" aria-label="最大化">
+    <svg class="maximize-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx=".4"/></svg>
+    <svg class="restore-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 5V3.5h6v6H11M3.5 6.5h6v6h-6z"/></svg>
+  </button>
+  <button type="button" id="window-close" title="关闭" aria-label="关闭窗口">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+  </button>
+</div>
+<nav aria-label="对话导览">
+  <div class="nav-actions">
+    <div class="nav-brand" title="Converge"><span class="nav-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g transform="translate(-0.9 0)"><path d="M8.2 16.2a4.2 4.2 0 1 1 0-8.4c2.4 0 3.8 2.2 5.6 5.2 1 1.7 2 3.2 3.8 3.2a4.2 4.2 0 1 0 0-8.4c-1.8 0-2.8 1.2-3.7 2.8"/></g></svg></span><img class="nav-brand-name" src="/converge-wordmark.png" width="80" height="19" alt="Converge"></div>
+    <div class="nav-action-buttons">
+      <button type="button" id="search-open" aria-label="搜索" title="搜索 (Ctrl + K)"><span aria-hidden="true" class="search-icon"></span></button>
+      <button type="button" id="add-bot" aria-label="新建" title="新建 Bot、群聊或分组" aria-haspopup="menu">＋</button>
+    </div>
+  </div>
+  <div id="pinned-rooms" class="pinned-rooms"></div>
+  <div id="project-groups"></div>
+  <select id="projects" aria-label="项目" hidden></select><select id="threads" aria-label="群聊" hidden></select>
+  <div class="nav-footer">
+    <button id="workbench-menu-open" type="button" title="工作台菜单" aria-label="工作台菜单" aria-haspopup="menu" popovertarget="workbench-menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span id="workbench-menu-count" aria-hidden="true" hidden></span></button>
+    <button id="inbox-open" type="button" title="待确认" aria-label="待确认" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9z"/></svg><span class="nav-inbox-label">待确认</span><span id="inbox-count">0</span></button>
+    <div id="workbench-menu" class="context-surface" popover role="menu" aria-label="工作台菜单">
+      <button id="settings-open" type="button" role="menuitem" aria-haspopup="dialog" autofocus><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 3h4l.5 2.5 2 .9 2.2-1.3 2.2 3.8-2 1.7v2.8l2 1.7-2.2 3.8-2.2-1.3-2 .9L14 21h-4l-.5-2.5-2-.9-2.2 1.3-2.2-3.8 2-1.7v-2.8l-2-1.7 2.2-3.8 2.2 1.3 2-.9L10 3Z"/><circle cx="12" cy="12" r="3"/></svg><span>设置</span></button>
+      <button id="apps-open" type="button" role="menuitem" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12a4 4 0 0 0 6 .5l4-4a4 4 0 0 0-5.7-5.7l-2 2M15 12a4 4 0 0 0-6-.5l-4 4a4 4 0 0 0 5.7 5.7l2-2"/></svg><span>连接应用</span></button>
+      <hr role="separator">
+      <button id="skill-library-open" type="button" role="menuitem" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6a3 3 0 0 1 3-3h13v18H7a3 3 0 0 1-3-3zm0 12a3 3 0 0 1 3-3h13M9 7h7m-7 4h5"/></svg><span>共享技能库</span></button>
+      <button id="project-work-open" type="button" role="menuitem" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3zM3 9h9"/></svg><span>项目资料</span></button>
+      <button id="task-center-open" type="button" role="menuitem" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 6 2 2 3-4m2 3h9M4 13h4m3 0h9M4 19h4m3 0h9"/></svg><span>任务总台</span></button>
+      <button id="stop-all" type="button" role="menuitem" class="context-danger" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>停止全部</span></button>
+    </div>
+  </div>
+</nav>
+<section class="chat"><header>
+  <button id="toggle-nav" type="button" aria-expanded="true" aria-label="切换侧栏"></button>
+  <div class="chat-heading"><span id="peer-avatar"></span><div class="sr-only chat-heading-copy"><small id="context">本地模拟</small><h1>群组对话</h1><span id="peer-activity" hidden></span></div><span id="orb-announcement" class="sr-only" role="status"></span></div>
+  <div class="header-actions"><button type="button" id="refresh-version" hidden>刷新界面以更新</button><button type="button" id="manage" aria-expanded="false" aria-label="成员" title="成员">?</button><span id="connection" role="status" class="sr-only">连接中</span></div>
+</header>
+<div class="chat-history"><div id="feed" aria-label="群组消息" tabindex="0"><div id="empty"><span class="emblem" aria-hidden="true"></span><h2>想和谁开始工作？</h2><p>用 @ 提及群组成员，指派第一个任务。</p></div></div><div id="chat-timeline" role="navigation" aria-label="对话时间线" hidden></div><div id="timeline-preview" aria-hidden="true" hidden><strong></strong><p></p></div></div>
+<form><div id="waiting-avatars" class="waiting-avatars" aria-live="polite" hidden></div><div class="compose"><div id="composer-quote" class="composer-quote" hidden></div><div id="selected-mentions" class="selected-mentions" aria-label="已提及成员" hidden></div><div id="input" class="compose-input is-empty" contenteditable="true" role="textbox" aria-multiline="true" aria-label="群组消息" data-placeholder="输入消息，或用 @ 指派任务…"></div><div class="tools"><div id="mentions" aria-label="选择提及的成员"></div><button type="button" id="mention-open" aria-label="提及成员">@</button><button type="button" id="quick-model" hidden></button><button type="button" id="simulate-action">模拟操作</button><button id="stop-thread" type="button" aria-label="停止当前对话" title="停止当前对话" hidden>■</button><button class="send" aria-label="发送消息" title="发送消息" disabled>↑</button></div></div><div id="start-members"></div><div class="hint" role="status" id="hint">Enter 发送 · Shift + Enter 换行</div></form><div id="bot-dialogue-footer" hidden><button type="button" id="close-bot-dialogue">关闭聊天记录</button></div></section>
+<aside id="member-panel" hidden><h2>群组成员</h2><button type="button" id="configure">管理成员</button><div id="members"></div><div id="available-members"></div><p id="cli" hidden></p></aside><aside id="bot-panel" aria-label="Bot 详情" hidden>
+  <button id="bot-close" type="button" aria-label="关闭详情">×</button>
+  <div class="profile-top"><button id="bot-profile-avatar" type="button" aria-label="编辑头像"></button><div id="bot-profile-name"></div><span id="bot-profile-state" class="status"></span></div>
+  <div id="bot-routines"></div>
+  <button id="bot-skills" class="profile-row" type="button"><span>专属技能</span><span id="skill-count"></span></button>
+  <button id="bot-memory" class="profile-row" type="button"><span>记忆库</span><span id="memory-count"></span></button>
+  <div class="bot-config"><button id="bot-cli" class="profile-row" type="button"><span>CLI</span><span id="cli-value"></span></button><button id="bot-model" class="profile-row" type="button"><span>模型与推理强度</span><span id="model-value"></span></button><button id="bot-fallback" class="profile-row" type="button"><span>备用模型顺位</span><span id="fallback-value">未设置</span></button><label class="profile-row" for="bot-execution-mode"><span>操作确认</span><select id="bot-execution-mode"><option value="inherit">跟随全局</option><option value="ask">每次询问</option><option value="tiered">分级审批</option><option value="full">完全开放</option></select></label></div>
+  <label class="profile-label">Bot 描述<textarea id="bot-description" maxlength="320"></textarea></label>
+  <p id="profile-error" role="alert"></p>
+</aside><div id="resize-left" class="panel-resize" role="separator" aria-label="调整左侧栏宽度" aria-orientation="vertical" aria-controls="project-groups" tabindex="0"></div><div id="resize-right" class="panel-resize" role="separator" aria-label="调整右侧面板宽度" aria-orientation="vertical" aria-controls="member-panel bot-panel" tabindex="0"></div></main><dialog id="appearance-dialog" class="appearance-dialog" aria-label="头像设置"><div id="appearance-controls"></div><p class="appearance-error" role="alert"></p></dialog>
+<dialog id="rename-room" aria-labelledby="rename-title"><form class="fields"><h2 id="rename-title">重命名</h2><label>名称<input name="name" maxlength="80" required></label><p id="rename-error" class="error" role="alert" hidden></p><div class="actions"><button type="button" id="rename-cancel">取消</button><button class="save">保存</button></div></form></dialog>
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="settings-header"><h2 id="settings-title">设置</h2><button type="button" id="settings-close" aria-label="关闭设置">×</button></div>
+  <div class="settings-layout">
+    <div class="settings-tabs" role="tablist" aria-label="设置分类" aria-orientation="vertical">
+      <button type="button" id="settings-tab-general" role="tab" aria-controls="settings-general" aria-selected="true">通用</button>
+      <button type="button" id="settings-tab-computer" role="tab" aria-controls="settings-computer" aria-selected="false" tabindex="-1">电脑与模型</button>
+      <button type="button" id="settings-tab-permissions" role="tab" aria-controls="settings-permissions" aria-selected="false" tabindex="-1">权限</button>
+      <button type="button" id="settings-tab-vault" role="tab" aria-controls="settings-vault" aria-selected="false" tabindex="-1">保险库</button>
+      <button type="button" id="settings-tab-usage" role="tab" aria-controls="settings-usage" aria-selected="false" tabindex="-1">用量与账单</button>
+    </div>
+    <section id="settings-general" class="settings-page" role="tabpanel" aria-labelledby="settings-tab-general">
+      <fieldset class="settings-section">
+        <legend>显示</legend>
+        <label class="settings-row"><span>配色</span><select id="settings-theme"><option value="navy">深蓝灰</option><option value="graphite">炭灰</option><option value="light">浅色</option></select></label>
+      </fieldset>
+      <fieldset class="settings-section">
+        <legend>输入与发送</legend>
+        <label class="settings-row"><span>输入时检查拼写</span><input class="settings-switch" id="settings-spellcheck" type="checkbox"></label>
+        <label class="settings-row"><span>发送快捷键</span><select id="settings-send-key"><option value="enter">Enter</option><option value="ctrl-enter">Ctrl + Enter</option></select></label>
+        <label class="settings-row"><span>群聊默认上下文条数（N）</span><input id="settings-context-window" type="number" min="5" max="200" value="30" style="width:76px;text-align:center"></label>
+      </fieldset>
+      <div class="settings-section">
+        <div class="settings-row"><span>我的偏好</span><button id="settings-peer-preferences" type="button" aria-haspopup="dialog">编辑</button></div>
+      </div>
+    </section>
+    <section id="settings-computer" class="settings-page" role="tabpanel" aria-labelledby="settings-tab-computer" tabindex="0" hidden>
+      <div class="settings-section">
+        <h3>执行环境</h3>
+        <div class="settings-row"><span>当前模式</span><span id="settings-runtime" class="settings-value">本地模拟</span></div>
+        <div class="settings-row"><span>当前项目文件夹</span><span id="settings-project-folder" class="settings-value">连接中</span></div>
+      </div>
+      <section class="settings-section" aria-labelledby="connected-models-title">
+        <div class="settings-row"><h3 id="connected-models-title">已接入模型</h3><button type="button" id="provider-add">＋ 新增接入</button></div>
+        <div id="provider-list"></div>
+        <p id="cli-detection-error" class="error" role="status" hidden></p>
+        <form id="provider-form" class="integration-form" hidden>
+          <label>名称<input name="name" maxlength="60" required placeholder="例如 DeepSeek"></label>
+          <label>接入方式<select name="type"><option value="api">OpenAI 兼容 API</option><option value="cli">本地 CLI</option></select></label>
+          <label>模型 ID<input name="model" maxlength="100" required></label>
+          <div id="provider-api-fields">
+            <label>API 地址<input name="endpoint" type="url" required placeholder="https://api.deepseek.com"></label>
+            <label>密钥环境变量（选填）<input name="keyEnv" maxlength="80" placeholder="例如 DEEPSEEK_API_KEY"></label>
+          </div>
+          <div id="provider-cli-fields" hidden>
+            <label>执行档绝对路径<input name="executable" required></label>
+            <label>参数（每行一项）<textarea name="args" placeholder="{model} 可替换为模型 ID"></textarea></label>
+            <small>提示词透过标准输入传入，回复从标准输出流式输出。执行使用本地 Codex 沙箱。</small>
+          </div>
+          <div class="actions"><button type="button" id="provider-cancel">取消</button><button class="save">保存</button></div>
+        </form>
+        <p id="provider-error" class="error" role="alert"></p>
+      </section>
+    </section>
+    <section id="settings-permissions" class="settings-page" role="tabpanel" aria-labelledby="settings-tab-permissions" tabindex="0" hidden>
+      <div class="settings-section">
+        <h3>操作确认</h3>
+        <div class="settings-row"><label for="settings-execution-mode">Bot 默认权限</label><select id="settings-execution-mode"><option value="ask">每次询问</option><option value="tiered">分级审批</option><option value="full">完全开放</option></select></div>
+        <p id="settings-execution-hint" aria-live="polite"></p>
+        <p>每个 Bot 可以单独设置。转交任务时遵循发起方与执行方中更严格的权限。</p>
+        <div class="settings-row"><span>待我确认 <span id="settings-approval-count" class="settings-value">0</span></span><button type="button" id="settings-inbox">打开收件箱</button></div>
+      </div>
+    </section>
+    <section id="settings-vault" class="settings-page" role="tabpanel" aria-labelledby="settings-tab-vault" tabindex="0" hidden>
+      <div class="settings-section">
+        <div class="settings-row"><h3>密码管理器</h3><button type="button" id="vault-add">＋ 新增登录数据</button></div>
+        <div id="vault-logins"></div>
+        <form id="vault-form" class="integration-form" hidden autocomplete="off">
+          <label>账户名称<input name="name" required maxlength="80" placeholder="例如 工作邮箱"></label>
+          <label>登录网址<input name="url" type="url" required maxlength="900" placeholder="https://example.com/login"></label>
+          <label>账号<input name="username" maxlength="320" autocomplete="off"></label>
+          <label>密码<input name="password" type="password" maxlength="4000" autocomplete="new-password"></label>
+          <div class="actions"><button id="vault-cancel" type="button">取消</button><button class="save">加密保存</button></div>
+        </form>
+        <p id="vault-status" role="status"></p>
+      </div>
+    </section>
+    <section id="settings-usage" class="settings-page" role="tabpanel" aria-labelledby="settings-tab-usage" tabindex="0" hidden>
+      <div class="settings-section">
+        <h3>模型订阅额度</h3>
+        <div class="settings-row"><span>接入账号</span><span id="settings-subscription-source" class="settings-value">尚未接入</span></div>
+        <div class="settings-row"><span>剩余额度与重置时间</span><span class="settings-value">尚无供应商数据</span></div>
+        <div id="settings-cli-usage"></div>
+      </div>
+      <div class="settings-section">
+        <h3>API 用量</h3>
+        <div id="settings-api-usage"></div>
+      </div>
+    </section>
+  </div>
+</dialog>
+<dialog id="apps-dialog" aria-labelledby="apps-title">
+  <header class="dialog-head"><h2 id="apps-title">连接应用</h2><button type="button" id="apps-close" aria-label="关闭">×</button></header>
+  <section id="apps-browser">
+    <div class="apps-search"><input id="app-search" type="search" aria-label="搜索应用" placeholder="搜索应用"><button type="button" id="app-add">＋ 自定义 MCP</button></div>
+    <div class="app-notice"><p id="app-status" role="status"></p><a id="app-auth-link" target="_blank" rel="noopener noreferrer" hidden>手动打开浏览器授权</a></div>
+    <div id="app-catalog"></div>
+  </section>
+  <section id="app-details" class="app-details" hidden>
+    <h3 id="app-detail-name"></h3>
+    <p id="app-detail-summary"></p>
+    <div id="google-app-setup" class="app-detail-actions" hidden>
+      <a href="https://console.cloud.google.com/auth/overview/personal?apis=ws%2Cwsmcp%2Ctasksmcp&amp;clientType=desktop&amp;isAgent=true" target="_blank" rel="noopener noreferrer">前往 Google 设置</a>
+      <button id="google-app-import" type="button">导入 Google 授权档</button>
+      <input id="google-app-file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <form id="github-app-setup" class="integration-form" hidden>
+      <label>GitHub Personal Access Token<input id="github-app-token" name="token" type="password" autocomplete="off" required placeholder="粘贴 github_pat_... 或 ghp_..."></label>
+      <div class="app-detail-actions">
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">前往 GitHub 生成 Token</a>
+        <button id="github-app-connect" type="submit" class="save">加密保存并连接</button>
+      </div>
+    </form>
+    <div class="app-detail-actions"><button id="app-detail-back" type="button">返回</button><a id="app-detail-docs" target="_blank" rel="noopener noreferrer" hidden>查看官方接入说明</a></div>
+  </section>
+  <form id="app-form" class="integration-form" hidden>
+    <h3 id="app-form-title"></h3>
+    <p>填入应用提供的 MCP 接入信息。保存后，支持工具调用的 Bot 可按任务需要提出操作。</p>
+    <label>应用名称<input name="name" required maxlength="60"></label>
+    <label>类别<select name="kind"></select></label>
+    <label>MCP HTTP 地址<input name="endpoint" type="url" required placeholder="https://example.com/mcp"></label>
+    <label>MCP 工具名称（选填）<input name="tool" maxlength="128" placeholder="留空会发现服务器上的工具"></label>
+    <label>访问权杖环境变量（选填）<input name="keyEnv" maxlength="80" placeholder="例如 APP_MCP_TOKEN"></label>
+    <div class="actions"><button type="button" id="app-cancel">返回</button><button class="save">保存接入</button></div>
+  </form>
+  <p id="app-error" class="error" role="alert"></p>
+</dialog>
+<dialog id="create-bot" aria-labelledby="create-title"><form id="create-form">
+  <div class="dialog-head"><h2 id="create-title">新增 Bot</h2><button type="button" id="create-close" aria-label="关闭">×</button></div>
+  <div id="create-appearance"></div>
+  <label class="profile-label">名称<input name="name" maxlength="32" required placeholder="替 Bot 取一个名字"></label>
+  <label class="profile-label">Bot 描述<textarea name="description" maxlength="320" placeholder="这位 Bot 负责什么？"></textarea></label>
+  <label class="profile-label">执行后端<select name="backend"></select></label>
+  <label class="profile-label">所属项目（选填）<select name="project_id"></select></label>
+  <label class="profile-label" id="create-section-wrap" hidden>所属分组（选填）<select name="section"></select></label>
+  <p id="create-error" role="alert"></p><div class="actions"><button class="save">建立</button></div>
+</form></dialog>
+<dialog id="skills-dialog" aria-labelledby="skills-title"><div class="dialog-head"><h2 id="skills-title">技能</h2><button type="button" id="skills-close" aria-label="关闭">×</button></div>
+  <button id="from-personal-to-shared-skills" type="button">打开共享技能库</button>
+  <div id="skills-list"></div>
+  <form id="skills-form"><label class="profile-label"><span id="library-name">技能名称</span><input name="title" maxlength="72" required></label>
+  <label class="profile-label"><span id="library-content">技能内容</span><textarea name="body" maxlength="30000" required></textarea></label>
+  <label class="profile-label">读取 Markdown 档<input id="skill-file" type="file" accept=".md,.txt,text/plain,text/markdown"></label>
+  <p id="skills-error" role="alert"></p><div class="actions"><button class="save">新增技能</button></div></form>
+</dialog>
+<dialog id="skill-library-dialog" aria-labelledby="skill-library-title">
+  <div class="dialog-head"><h2 id="skill-library-title">共享技能库</h2><button type="button" id="skill-library-close" aria-label="关闭共享技能库">×</button></div>
+  <form id="skill-import" class="integration-form">
+    <label>SKILL.md 或 ZIP<input type="file" id="skill-package" accept=".md,.zip"></label>
+    <label>技能文件夹<input type="file" id="skill-directory" webkitdirectory multiple></label>
+    <div class="actions"><button class="save" type="submit">导入技能</button></div>
+  </form>
+  <p id="skill-library-status" role="status"></p>
+  <label class="profile-label">搜索技能<input id="skill-search" type="search" placeholder="按名称或描述搜索"></label>
+  <p class="skill-library-tip">用 $技能名称 指定使用。用 /存为技能 英文名称 | 用途，把当前对话上一条 Bot 回复保存为技能。</p>
+  <div id="shared-skills"></div>
+</dialog>
+<dialog id="project-work-dialog" aria-labelledby="project-work-title">
+  <div class="dialog-head"><h2 id="project-work-title">项目资料</h2><button type="button" id="project-work-close" aria-label="关闭项目资料">×</button></div>
+  <p id="project-work-status" role="status"></p>
+  <details open><summary>协作</summary>
+    <form id="team-start" class="integration-form">
+      <label>协作目标<textarea name="goal" maxlength="18000" required></textarea></label>
+      <label>优先级<select name="priority"><option>普通</option><option>高</option><option>低</option></select></label>
+      <label>协作强度<select name="mode"><option value="auto">自动</option><option value="quick">快速</option><option value="balanced">均衡</option><option value="deep">深入</option></select></label>
+      <label>参与人数（选填）<input type="number" name="size" min="1" max="8"></label>
+      <label>本轮时限（分钟，选填）<input type="number" name="minutes" min="1" max="1440"></label>
+      <label><input type="checkbox" name="git"> 为每个步骤建立独立 Git 工作区</label>
+      <div class="actions"><button class="save" type="submit">启动协作</button></div>
+    </form>
+    <div id="team-jobs"></div>
+  </details>
+  <details id="workflow-section"><summary>工作流</summary>
+    <form id="workflow-save" class="integration-form">
+      <label>已完成的协作<select name="job" required></select></label>
+      <label>模板名称<input name="name" maxlength="100" required></label>
+      <label>可替换参数（选填，一行一个）<textarea name="samples" placeholder="range=上周" maxlength="4500"></textarea></label>
+      <div class="actions"><button class="save" type="submit">保存模板</button></div>
+    </form>
+    <div id="workflow-list"></div>
+  </details>
+  <details><summary>成果</summary><div id="project-artifacts"></div></details>
+  <details><summary>项目知识</summary>
+    <form id="project-note-form" class="integration-form">
+      <label>标题<input name="title" maxlength="120" required></label>
+      <label>内容<textarea name="body" maxlength="8000" required></textarea></label>
+      <div class="actions"><button id="project-note-cancel" type="button" hidden>取消编辑</button><button class="save" type="submit">保存知识</button></div>
+    </form>
+    <div id="project-notes"></div>
+  </details>
+  <details><summary>Git 仓库</summary>
+    <form id="project-repository" class="integration-form">
+      <label>仓库绝对路径<input name="folder" maxlength="1000"></label>
+      <div class="actions"><button class="save" type="submit">保存路径</button></div>
+    </form>
+  </details>
+</dialog>
+<button type="button" id="task-reminder" aria-live="polite" hidden></button>
+<dialog id="task-center-dialog" aria-labelledby="task-center-title">
+  <div class="dialog-head"><h2 id="task-center-title">任务总台</h2><button type="button" id="task-center-close" aria-label="关闭任务总台">×</button></div>
+  <div class="task-filters">
+    <label>项目<select id="tasks-project"></select></label>
+    <label>类型<select id="tasks-kind"><option value="all">全部任务</option><option value="goal">自动任务</option><option value="job">协作</option><option value="assigned">任务卡</option><option value="handoff">阶段交接</option><option value="reply">私聊</option><option value="routine">定时</option><option value="approval">待确认</option><option value="receipt">回执</option></select></label>
+    <label>状态<select id="tasks-state"><option value="attention">需要处理</option><option value="working">执行中</option><option value="all" selected>全部</option></select></label>
+  </div>
+  <button type="button" id="tasks-resume-dispatch" hidden>恢复任务派发</button>
+  <details id="new-task-card"><summary>新建任务卡</summary>
+    <form id="new-task-form" class="fields">
+      <label>项目<select name="project_id" required></select></label>
+      <label>负责人<select name="assignee_id" required></select></label>
+      <label class="wide">标题<input name="title" maxlength="120" required></label>
+      <label class="wide">任务说明<textarea name="description" maxlength="8000" required></textarea></label>
+      <label>任务流程<select name="flow_mode"><option value="single">单张任务卡</option><option value="review">收集 → 审查 → 交付</option></select></label>
+      <label>状态<select name="status"><option value="pending_check">待查</option><option value="pending_followup">待补查</option><option value="pending_review">待审</option></select></label>
+      <label>开始方式<select name="trigger_mode"><option value="now">立即</option><option value="scheduled">指定时间</option><option value="condition">条件满足后</option></select></label>
+      <label class="wide" hidden>开始时间（本机）<input type="datetime-local" name="scheduled_at"></label>
+      <label class="wide" hidden>启动条件<input name="condition" maxlength="230"></label>
+      <div class="actions wide"><button type="submit" class="save">创建任务卡</button></div>
+    </form>
+  </details>
+  <p id="tasks-status" role="status"></p><div id="tasks-results"></div>
+</dialog>
+<dialog id="inbox" aria-labelledby="inbox-title"><div class="dialog-head"><h2 id="inbox-title">待我确认</h2><button id="inbox-close">关闭</button></div><div id="inbox-items"></div></dialog><dialog id="search" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">搜索工作台</h2><button id="close-search">关闭</button></div><input id="search-query" type="search" aria-label="搜索项目、群聊或成员" placeholder="搜索项目、群聊或成员"><div id="search-results"></div></dialog>
+<dialog id="request-dialog" aria-labelledby="request-title"><form id="request-form"><h2 id="request-title">模拟写入文件</h2><div class="fields"><label class="wide">执行成员<select id="request-agent" required></select></label><label class="wide">文件名称<input id="request-target" required maxlength="200" value="工作摘要.txt"></label></div><p>确认结果会记在对话中。此操作仅模拟写入。</p><div class="actions"><button type="button" id="cancel-request">取消</button><button class="save">建立确认卡</button></div></form></dialog>
+<dialog id="manager" aria-labelledby="manage-title"><div class="dialog-head"><h2 id="manage-title">群组成员</h2><button id="close-manager" type="button">关闭</button></div><div id="roster"></div><button type="button" id="new-agent">＋ 新增 Bot</button></dialog>
+<div id="bot-menu" class="context-surface" popover role="menu" aria-label="对话操作"></div>
+<dialog id="fallback-dialog" aria-labelledby="fallback-title"><div class="dialog-head"><h2 id="fallback-title">备用模型顺位</h2><button type="button" id="fallback-close" aria-label="关闭">×</button></div>
+  <p class="skill-library-tip">当该 Bot 当前模型额度用完时，按顺序自动切换至以下备用模型并自动重建上下文。系统已禁止将额外付费 API 设为自动备用。</p>
+  <div id="fallback-list"></div>
+  <form id="fallback-add-form" class="integration-form">
+    <label>备用后端<select id="fallback-backend" name="backend"><option value="antigravity">Antigravity（反重力）</option><option value="codex">Codex</option><option value="claude">Claude</option><option value="gemini">Gemini</option></select></label>
+    <label>备用模型 ID<input id="fallback-model" name="model" maxlength="100" value="預設模型" placeholder="例如 gemini-4-carbon-medium 或 預設模型"></label>
+    <p id="fallback-error" class="error" role="alert"></p>
+    <div class="actions"><button type="submit" class="save">加入备用顺位</button></div>
+  </form>
+</dialog>
+<dialog id="editor" aria-labelledby="edit-title"><form id="agent-form"><h2 id="edit-title">新增成员</h2>
+<div class="fields"><label>成员名称<input name="name" maxlength="32" required></label><label>执行后端<select name="backend"><option value="claude">Claude</option><option value="codex">Codex</option><option value="gemini">Gemini</option></select></label>
+<label>模型<select id="model-choice"></select></label><label>推理强度<select name="effort"></select></label><label id="custom-model" class="wide" hidden>自定义模型名称<input name="model" maxlength="80"></label><label class="wide">角色说明<textarea name="role" maxlength="6000" required placeholder="描述这位成员的任务与回复方式"></textarea></label>
+<details class="wide"><summary>进阶设置</summary><label class="wide">工作文件夹<input name="directory" maxlength="64" placeholder="留空时自动建立专属文件夹"></label></details></div>
+<p id="form-error" role="alert"></p><div class="actions"><button type="button" id="cancel-edit">取消</button><button class="save">保存</button></div>
+</form></dialog></body></html>
+
